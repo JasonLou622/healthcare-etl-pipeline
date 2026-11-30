@@ -3,12 +3,12 @@ import sqlite3
 import pandas as pd
 
 # 1. Connect to local SQLite database (creates healthcare.db if it doesn't exist)
-db_path = "/healthcare-etl-pipeline/healthcare.db"
+db_path = "healthcare.db"
 conn = sqlite3.connect(db_path)
 cursor = conn.cursor()
 
 # 2. Read processed CSV
-csv_path = "/healthcare-etl-pipeline/data/processed/cleaned_appointments.csv"
+csv_path = "data/processed/cleaned_appointments.csv"
 df = pd.read_csv(csv_path)
 
 # 3. Create relational schema

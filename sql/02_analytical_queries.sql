@@ -1,11 +1,11 @@
 -- Query 1: Evaluate No-Show Rate by Scheduling Lead-Time Bracket
 SELECT 
     CASE 
-        WHEN a.lead_time_days = 0 THEN '00. Same Day'
-        WHEN a.lead_time_days BETWEEN 1 AND 3 THEN '01. 1-3 Days'
-        WHEN a.lead_time_days BETWEEN 4 AND 7 THEN '02. 4-7 Days'
-        WHEN a.lead_time_days BETWEEN 8 AND 14 THEN '03. 8-14 Days'
-        ELSE '04. 15+ Days'
+        WHEN a.lead_time_days = 0 THEN 'Same Day'
+        WHEN a.lead_time_days BETWEEN 1 AND 3 THEN '1-3 Days'
+        WHEN a.lead_time_days BETWEEN 4 AND 7 THEN '4-7 Days'
+        WHEN a.lead_time_days BETWEEN 8 AND 14 THEN '8-14 Days'
+        ELSE '15+ Days'
     END AS lead_time_bucket,
     COUNT(*) AS total_appointments,
     SUM(a.no_show_flag) AS total_no_shows,
